@@ -36,3 +36,16 @@
 - `logo.png`：ホーム画面のアイコンとリンクカードの画像（90°回転マーク）
 
 `.nojekyll` は以前の配信用の空ファイルで、公開には使いません。
+
+## English
+
+**Wobble Box** is a falling-block battle puzzle you play in the browser. Drop wooden blocks into a box that tips with their weight; when it tips too far it spins 90° and everything tumbles. Clear rows, build chains and send stones to your rival.
+
+**Play:** https://hakoyura.pages.dev/ (the game switches to English automatically when your browser is not set to Japanese; use the EN button to switch any time)
+
+- Modes: Battle the CPU (Easy / Normal / Hard, a new rival personality every match), Solo: Rising stones, and Today's challenge (3 minutes, same pieces for everyone each day).
+- Items: P Pin (+1 pin), B Bomb (smash your stones), S Stop (cancel incoming stones and freeze the fall), ↻ Spin (force your rival's box to spin).
+- Touch: flick left or right to move (drag and the piece follows), tap to turn, flick up to turn back, flick down to drop. Buttons: Turn, Drop, Pin.
+- Keyboard: ← → move, ↓ soft drop, ↑ or X turn, Z turn back, Space drop, C pin, P pause, M sound.
+
+Records are kept only in your browser (localStorage). No ads, no purchases.
