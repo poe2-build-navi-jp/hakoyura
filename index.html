@@ -7,6 +7,8 @@
 <meta name="claude:search" content="はこゆら（Wobble Box）は、かたむく木の箱に落ちてくるブロックを積んで横一列を消す、ブラウザで遊べる対戦パズルゲームです。置く位置で箱がかたむき、90°回ると中身が崩れます。回し消し・連鎖・フィーバー・アイテムで石（おじゃま）をCPUと送り合い、ひとりで遊ぶせり上がりモードと3分の今日のチャレンジもあります。深い緑の地に木目のブロックの落ちものパズル、対戦パズルです。">
 <meta name="description" content="かたむく木の箱にブロックを積んで消す、ブラウザで遊べる対戦パズル。重さで箱が90°回ると中身がくずれる。CPU対戦・ひとりで・今日のチャレンジ。スマホはフリックで操作。">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="はこゆら（Wobble Box）">
 <meta property="og:description" content="かたむく木の箱にブロックを積んで消す、ブラウザで遊べる対戦パズル。重さで箱が90°回ると中身がくずれる。">
 <meta property="og:url" content="https://hakoyura.pages.dev/">
@@ -284,10 +286,10 @@ const P=[
 ];
 const KEY={ArrowLeft:'L',ArrowRight:'R',ArrowDown:'D',ArrowUp:'CW',x:'CW',X:'CW',z:'CCW',Z:'CCW',' ':'H',c:'PIN',C:'PIN'};
 const ITEMS={
- pin:{g:'釘',c:'#c99a1e',ja:'止め釘が1本ふえる',en:'Pin: +1 pin'},
- bomb:{g:'爆',c:'#d9483f',ja:'自分の石を全部くだく（石がなければ一番下の段）',en:'Bomb: smash all your stones (or your bottom row)'},
- stop:{g:'止',c:'#2f8fb5',ja:'来る石を消して、6秒間ブロックが落ちなくなる',en:'Stop: cancel incoming stones, freeze the fall for 6 s'},
- spin:{g:'回',c:'#8a5fc8',ja:'相手の箱が、次に置いたとき強制的に回る（ひとりのときは自分に「ぐるっとチャンス」）',en:'Spin: the rival box is forced to spin on its next drop (solo: you get a Spin chance)'}
+ pin:{g:'釘',ge:'P',c:'#c99a1e',ja:'止め釘が1本ふえる',en:'Pin: +1 pin'},
+ bomb:{g:'爆',ge:'B',c:'#d9483f',ja:'自分の石を全部くだく（石がなければ一番下の段）',en:'Bomb: smash all your stones (or your bottom row)'},
+ stop:{g:'止',ge:'S',c:'#2f8fb5',ja:'来る石を消して、6秒間ブロックが落ちなくなる',en:'Stop: cancel incoming stones, freeze the fall for 6 s'},
+ spin:{g:'回',ge:'↻',c:'#8a5fc8',ja:'相手の箱が、次に置いたとき強制的に回る（ひとりのときは自分に「ぐるっとチャンス」）',en:'Spin: the rival box is forced to spin on its next drop (solo: you get a Spin chance)'}
 };
 const IK=Object.keys(ITEMS);
 const PERS={
@@ -737,7 +739,7 @@ function badge(c,x,y,r,it){
  const d=ITEMS[it];if(!d)return;
  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=d.c;c.fill();
  c.lineWidth=Math.max(1,r*.2);c.strokeStyle='#fff8ea';c.stroke();
- c.fillStyle='#fff';c.font='900 '+Math.round(r*1.2)+'px "Zen Maru Gothic",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(d.g,x,y+r*.08);
+ c.fillStyle='#fff';c.font='900 '+Math.round(r*1.2)+'px "Zen Maru Gothic",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(LANG==='en'?d.ge:d.g,x,y+r*.08);
 }
 function rivet(c,x,y,r){
  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle='#e8b84c';c.fill();
@@ -877,7 +879,7 @@ function menuUI(){
  $('#rec').textContent=L(
   'きろく：たいせん '+W+'勝'+Lo+'敗（'+d.ja+' '+rec.w[G.diff]+'勝'+rec.l[G.diff]+'敗）・ひとりで最高 '+fmt(rec.best)+'・今日のチャレンジ '+fmt(dd)+'・最大'+rec.ch+'連鎖',
   'Record: battles '+W+'W '+Lo+'L ('+d.en+' '+rec.w[G.diff]+'W '+rec.l[G.diff]+'L) · solo best '+fmt(rec.best)+' · today '+fmt(dd)+' · best chain '+rec.ch);
- $('#itemList').innerHTML=IK.map(k=>'<span style="display:block;margin:5px 0"><span class="it" style="background:'+ITEMS[k].c+'">'+ITEMS[k].g+'</span> '+esc(L(ITEMS[k].ja,ITEMS[k].en))+'</span>').join('');
+ $('#itemList').innerHTML=IK.map(k=>'<span style="display:block;margin:5px 0"><span class="it" style="background:'+ITEMS[k].c+'">'+(LANG==='en'?ITEMS[k].ge:ITEMS[k].g)+'</span> '+esc(L(ITEMS[k].ja,ITEMS[k].en))+'</span>').join('');
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const SITE='https://hakoyura.pages.dev/';
@@ -905,7 +907,7 @@ function showRes(){
 function applyLang(){
  document.documentElement.lang=LANG;document.title=L('はこゆら','Wobble Box');
  for(const e of $$('[data-en]')){if(e.dataset.ja==null)e.dataset.ja=e.innerHTML;e.innerHTML=LANG==='en'?e.dataset.en:e.dataset.ja}
- const lb=$('#lng');lb.textContent=LANG==='en'?'日本語':'EN';lb.setAttribute('aria-label',LANG==='en'?'日本語にする':'Switch to English');
+ const lb=$('#lng');lb.textContent=LANG==='en'?'日本語':'EN';lb.setAttribute('aria-label',LANG==='en'?'Switch to Japanese (日本語にする)':'Switch to English');
  for(const [s,ja,en] of [['#pause','一時停止','Pause'],['#box0','あなたの箱','Your box'],['#nx','つぎのブロック','Next piece'],['.pad','操作','Controls'],['.diff','CPUのつよさ','CPU strength']])$(s).setAttribute('aria-label',L(ja,en));
  for(const b of $$('.pad button')){const m={L:['左へ','Left'],R:['右へ','Right'],D:['下へ','Down'],CW:['回転','Turn'],H:['落とす','Drop'],PIN:['止め釘','Pin']}[b.dataset.a];b.setAttribute('aria-label',L(m[0],m[1]))}
  pend0.title=L('あなたに届く石','Stones coming to you');pend1.title=L('CPUに届く石','Stones going to the CPU');
