@@ -9,9 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="はこゆら（Wobble Box）">
 <meta property="og:description" content="かたむく木の箱にブロックを積んで消す、ブラウザで遊べる対戦パズル。重さで箱が90°回ると中身がくずれる。">
-<meta property="og:url" content="https://poe2-build-navi-jp.github.io/hakoyura/">
+<meta property="og:url" content="https://hakoyura.pages.dev/">
 <meta name="twitter:card" content="summary">
-<meta property="og:image" content="https://poe2-build-navi-jp.github.io/hakoyura/logo.png">
+<meta property="og:image" content="https://hakoyura.pages.dev/logo.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -880,7 +880,7 @@ function menuUI(){
  $('#itemList').innerHTML=IK.map(k=>'<span style="display:block;margin:5px 0"><span class="it" style="background:'+ITEMS[k].c+'">'+ITEMS[k].g+'</span> '+esc(L(ITEMS[k].ja,ITEMS[k].en))+'</span>').join('');
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const SITE='https://poe2-build-navi-jp.github.io/hakoyura/';
+const SITE='https://hakoyura.pages.dev/';
 function shareText(){
  const r=G.res;if(!r)return'';
  const tag=L(' #はこゆら',' #WobbleBox');
