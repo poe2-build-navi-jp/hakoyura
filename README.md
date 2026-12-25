@@ -2,7 +2,7 @@
 
 かたむく木の箱にブロックを積んで、横一列をそろえて消す対戦パズルです。ブラウザで遊べます（日本語・英語）。
 
-**遊ぶ：** https://poe2-build-navi-jp.github.io/hakoyura/
+**遊ぶ：** https://hakoyura.pages.dev/
 
 名前は「箱がゆらゆら」から。
 
@@ -27,7 +27,12 @@
 
 記録はブラウザの中（localStorage）にだけ保存します。広告・課金はありません。
 
-## ファイル
+## ファイルと公開
 
-- `index.html`：ゲーム本体（この1枚で動きます）
-- `.nojekyll`：GitHub Pages でそのまま配信するための空ファイル
+公開は Cloudflare Pages（プロジェクト `hakoyura`）で、公開URLは https://hakoyura.pages.dev/ です。公開するファイルは次の3つです。
+
+- `index.html`：ゲーム本体
+- `favicon.svg`：タブのアイコン（90°回転マーク）
+- `logo.png`：ホーム画面のアイコンとリンクカードの画像（90°回転マーク）
+
+`.nojekyll` は以前の配信用の空ファイルで、公開には使いません。
