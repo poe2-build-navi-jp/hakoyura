@@ -11,6 +11,9 @@
 <meta property="og:description" content="かたむく木の箱にブロックを積んで消す、ブラウザで遊べる対戦パズル。重さで箱が90°回ると中身がくずれる。">
 <meta property="og:url" content="https://poe2-build-navi-jp.github.io/hakoyura/">
 <meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://poe2-build-navi-jp.github.io/hakoyura/logo.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -24,8 +27,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
 #app{max-width:1000px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 .top{position:relative;z-index:25;display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.logo{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(17px,4.6vw,24px);line-height:1.1;margin:0 auto 0 0}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(17px,4.6vw,24px);line-height:1.1;margin:0 auto 0 0}
 .logo span{color:var(--mus)}
+.logo-mark{width:34px;height:34px;flex:0 0 auto}
 .ib{min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,248,234,.35);background:rgba(0,0,0,.2);font-weight:700;white-space:nowrap}
 .ib[aria-pressed=false]{opacity:.65}
 #play{display:grid;gap:8px}
@@ -139,7 +143,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
 <body data-mode="demo">
 <div id="app">
  <header class="top">
-  <p class="logo" data-en="Wobble <span>Box</span>">はこ<span>ゆら</span></p>
+  <p class="logo"><svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M96 38a42 42 0 1 0 8 28" fill="none" stroke="#ef6461" stroke-width="9" stroke-linecap="round"/><path d="M104 24l4 22-22-6z" fill="#ef6461"/><g transform="rotate(-12 60 62)"><rect x="30" y="32" width="60" height="60" rx="8" fill="#fff8ea" stroke="#22302c" stroke-width="4"/><rect x="36" y="38" width="14" height="14" rx="3" fill="#f2c94c"/><rect x="53" y="38" width="14" height="14" rx="3" fill="#ef6461"/><rect x="36" y="55" width="14" height="14" rx="3" fill="#7eb878"/><rect x="53" y="55" width="14" height="14" rx="3" fill="#5a8cb4"/><rect x="70" y="55" width="14" height="14" rx="3" fill="#c98d54"/><rect x="36" y="72" width="14" height="14" rx="3" fill="#ef6461"/><rect x="53" y="72" width="14" height="14" rx="3" fill="#7eb878"/><rect x="70" y="72" width="14" height="14" rx="3" fill="#5a8cb4"/></g></svg><span data-en="Wobble Box">はこゆら</span></p>
   <button class="ib" id="lng" type="button" aria-label="English">EN</button>
   <button class="ib" id="snd" type="button" aria-pressed="true">♪ あり</button>
   <button class="ib" id="pause" type="button" aria-label="一時停止">II</button>
@@ -191,18 +195,7 @@ summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:
    <div>
     <h1 data-en="Wobble<br>Box">はこ<span>ゆら</span></h1>
    </div>
-   <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
-    <g transform="rotate(-13 60 62)">
-     <rect x="12" y="14" width="96" height="96" rx="12" fill="#6a4630"/>
-     <rect x="20" y="22" width="80" height="80" rx="5" fill="#151110"/>
-     <rect x="20" y="82" width="60" height="20" fill="#d9a933"/>
-     <rect x="20" y="62" width="20" height="20" fill="#b4503a"/><rect x="40" y="62" width="20" height="20" fill="#b4503a"/>
-     <rect x="80" y="62" width="20" height="40" fill="#5a7391"/>
-     <rect x="60" y="42" width="20" height="20" fill="#8e9c6a"/><rect x="60" y="62" width="20" height="20" fill="#8e9c6a"/>
-     <circle cx="70" cy="52" r="7" fill="#9a6fd0" stroke="#fff8ea" stroke-width="2"/>
-    </g>
-    <path d="M6 30q-4 14 0 28M112 64q5 14 0 28" fill="none" stroke="#ef6461" stroke-width="5" stroke-linecap="round"/>
-   </svg>
+   <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M96 38a42 42 0 1 0 8 28" fill="none" stroke="#ef6461" stroke-width="9" stroke-linecap="round"/><path d="M104 24l4 22-22-6z" fill="#ef6461"/><g transform="rotate(-12 60 62)"><rect x="30" y="32" width="60" height="60" rx="8" fill="#fff8ea" stroke="#22302c" stroke-width="4"/><rect x="36" y="38" width="14" height="14" rx="3" fill="#f2c94c"/><rect x="53" y="38" width="14" height="14" rx="3" fill="#ef6461"/><rect x="36" y="55" width="14" height="14" rx="3" fill="#7eb878"/><rect x="53" y="55" width="14" height="14" rx="3" fill="#5a8cb4"/><rect x="70" y="55" width="14" height="14" rx="3" fill="#c98d54"/><rect x="36" y="72" width="14" height="14" rx="3" fill="#ef6461"/><rect x="53" y="72" width="14" height="14" rx="3" fill="#7eb878"/><rect x="70" y="72" width="14" height="14" rx="3" fill="#5a8cb4"/></g></svg>
   </div>
   <p class="tagline" data-en="Tip it. Spin it. Send the stones.">ゆらして、まわして、石をおくれ。</p>
   <p class="lede" data-en="Drop wooden blocks into a box that tips with their weight. When it spins 90°, everything tumbles. Clear rows, build chains and throw stones at your rival.">木のブロックを落とすと、重さで箱がかたむく。90°ぐらっと回ると中身がくずれる。列をそろえて消し、連鎖で相手に石を送りつけよう。</p>
